@@ -111,13 +111,11 @@ ax2.set_xticks(range(2005, 2026, 4))
 ax2.grid(axis="y", linestyle="--", alpha=0.35)
 ax2.legend(loc="upper right", fontsize=8.8)
 
-fig.suptitle("Figure 1. National Period Life Expectancy and Lifespan Disparity in South Korea, 2005–2025 (N = 6,048,662 Deaths)",
-             fontsize=12.5, fontweight="bold", y=1.02)
 fig.savefig(FIG / "Fig1_Korea_LifeExpectancy_Disparity_2005_2025.png")
 plt.close(fig)
 
 # =============================================================================
-# FIGURE 2: Exact Arriaga (1984) Cause & Age Decomposition Across 3 Regimes
+# FIGURE 2: Arriaga (1984) Cause & Age Decomposition Across 3 Regimes
 # =============================================================================
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.0, 5.6), gridspec_kw={"wspace": 0.30, "width_ratios": [1.08, 1.0]})
 
@@ -140,11 +138,11 @@ tot_arr = arr_c[arr_c["sex"] == "Total"].set_index("contrast")
 y_pos = np.arange(len(c_keys))
 h = 0.25
 
-v_surge = [float(tot_arr.loc["2005_to_2019_Surge", k]) for k in c_keys]
+v_surge = [float(tot_arr.loc["2005_to_2019_Increase", k]) for k in c_keys]
 v_shock = [float(tot_arr.loc["2019_to_2022_OmicronShock", k]) for k in c_keys]
 v_reb = [float(tot_arr.loc["2022_to_2025_Rebound", k]) for k in c_keys]
 
-ax1.barh(y_pos - h, v_surge, height=h, color="#1F4E79", label="2005→2019 Surge (+5.11 yr)")
+ax1.barh(y_pos - h, v_surge, height=h, color="#1F4E79", label="2005→2019 Increase (+5.11 yr)")
 ax1.barh(y_pos, v_shock, height=h, color="#D95F02", label="2019→2022 Omicron (−0.76 yr)")
 ax1.barh(y_pos + h, v_reb, height=h, color="#2E8B57", label="2022→2025 Rebound (+1.35 yr)")
 ax1.axvline(0, color="#333333", linewidth=1.0)
@@ -154,20 +152,20 @@ ax1.set_yticklabels(c_labs, fontsize=9.2)
 ax1.invert_yaxis()
 ax1.set_xlabel("Arriaga Contribution to Δe0 (Years)")
 ax1.set_xlim(-0.98, 1.72)
-ax1.set_title("A. Cause-Specific Contributions Across Three Regimes", loc="left", pad=10)
+ax1.set_title("A. Cause-Specific Contributions Across Three Periods", loc="left", pad=10)
 ax1.grid(axis="x", linestyle="--", alpha=0.35)
 ax1.legend(loc="lower right", fontsize=8.6)
 
 # Panel B: Age-Specific Arriaga Profile (0-4 through 95+)
 a_tot = arr_a[arr_a["sex"] == "Total"]
-ages_lbl = a_tot[a_tot["contrast"] == "2005_to_2019_Surge"].sort_values("age_idx")["age_group"].values
+ages_lbl = a_tot[a_tot["contrast"] == "2005_to_2019_Increase"].sort_values("age_idx")["age_group"].values
 x_age = np.arange(len(ages_lbl))
 
-s_age = a_tot[a_tot["contrast"] == "2005_to_2019_Surge"].sort_values("age_idx")["delta_age"].values
+s_age = a_tot[a_tot["contrast"] == "2005_to_2019_Increase"].sort_values("age_idx")["delta_age"].values
 o_age = a_tot[a_tot["contrast"] == "2019_to_2022_OmicronShock"].sort_values("age_idx")["delta_age"].values
 r_age = a_tot[a_tot["contrast"] == "2022_to_2025_Rebound"].sort_values("age_idx")["delta_age"].values
 
-ax2.plot(x_age, s_age, color="#1F4E79", marker="o", markersize=4.5, lw=2.2, label="2005→2019 Surge")
+ax2.plot(x_age, s_age, color="#1F4E79", marker="o", markersize=4.5, lw=2.2, label="2005→2019 Increase")
 ax2.fill_between(x_age, 0, s_age, color="#1F4E79", alpha=0.10)
 ax2.plot(x_age, o_age, color="#D95F02", marker="s", markersize=4.5, lw=2.2, label="2019→2022 Omicron")
 ax2.fill_between(x_age, 0, o_age, color="#D95F02", alpha=0.15)
@@ -191,8 +189,6 @@ ax2.set_title("B. Age-Specific Arriaga Decomposition Profile (0–4 to 95+)", lo
 ax2.grid(axis="y", linestyle="--", alpha=0.35)
 ax2.legend(loc="upper left", fontsize=8.8)
 
-fig.suptitle("Figure 2. Exact Arriaga Age- and Cause-of-Death Decomposition of Korean Life Expectancy Changes, 2005–2025",
-             fontsize=12.5, fontweight="bold", y=1.02)
 fig.savefig(FIG / "Fig2_Arriaga_Age_Cause_Decomposition.png")
 plt.close(fig)
 
@@ -219,7 +215,7 @@ ax1.annotate("2022 Deficit: −1.49 yr\n(+56,460 excess deaths)", xy=(2022, 82.8
              fontsize=8.6, fontweight="bold", color="#A04000",
              bbox=dict(boxstyle="round,pad=0.25", fc="#FFF7EC", ec="#D95F02", lw=0.8),
              arrowprops=dict(arrowstyle="->", color="#D95F02", lw=1.0))
-ax1.annotate("2025 Persistent Gap:\n−1.01 yr vs pre-COVID trend\n(Cumulative 2020–25: +159,226 deaths)",
+ax1.annotate("2025 Gap:\n−1.01 yr vs pre-COVID trend\n(Cumulative 2020–25: +159,226 deaths)",
              xy=(2025, 84.188), xytext=(2008.2, 84.55),
              fontsize=8.4, color="#1F4E79", fontweight="bold",
              bbox=dict(boxstyle="round,pad=0.25", fc="#EEF4FA", ec="#1F4E79", lw=0.8),
@@ -264,8 +260,6 @@ ax2.set_xticks([2005, 2010, 2015, 2020, 2025, 2030, 2035])
 ax2.grid(axis="y", linestyle="--", alpha=0.35)
 ax2.legend(loc="lower right", fontsize=8.4)
 
-fig.suptitle("Figure 3. Lee–Carter SVD Counterfactual Excess Mortality (2020–2025) and Probabilistic Longevity Forecasts (2026–2035)",
-             fontsize=12.3, fontweight="bold", y=1.02)
 fig.savefig(FIG / "Fig3_LeeCarter_Counterfactual_and_2035_Forecast.png")
 plt.close(fig)
 
@@ -355,8 +349,6 @@ ax2.set_xlim(0, 3.15)
 ax2.set_title("B. Cause Drivers of Sex-Gap Narrowing (2005 vs 2025)", loc="left", pad=10)
 ax2.grid(axis="x", linestyle="--", alpha=0.35)
 ax2.legend(loc="lower right", fontsize=8.3)
-fig.suptitle("Figure 4. Subnational Longevity Convergence, and Sex-Gap Decomposition",
-             fontsize=12.3, fontweight="bold", y=1.02)
 fig.savefig(FIG / "Fig4_Provincial_Convergence_and_Sex_Gap.png")
 plt.close(fig)
 
