@@ -90,6 +90,9 @@ def classify_causes(c1_series, c2_series):
     return out
 
 
+WEBB6 = np.array([-np.sqrt(1.5), -1.0, -np.sqrt(0.5), np.sqrt(0.5), 1.0, np.sqrt(1.5)])
+
+
 def wild_cluster_bootstrap_wls(y, X, treat_idx, clusters, weights=None, B=999, seed=42):
     """
     Exact Wild Cluster Bootstrap (Restricted null imposition WCR with Webb 6-point weights)
