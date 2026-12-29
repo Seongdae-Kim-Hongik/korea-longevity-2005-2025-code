@@ -138,7 +138,7 @@ tot_arr = arr_c[arr_c["sex"] == "Total"].set_index("contrast")
 y_pos = np.arange(len(c_keys))
 h = 0.25
 
-v_surge = [float(tot_arr.loc["2005_to_2019_Increase", k]) for k in c_keys]
+v_surge = [float(tot_arr.loc["2005_to_2019_Surge", k]) for k in c_keys]
 v_shock = [float(tot_arr.loc["2019_to_2022_OmicronShock", k]) for k in c_keys]
 v_reb = [float(tot_arr.loc["2022_to_2025_Rebound", k]) for k in c_keys]
 
@@ -158,10 +158,10 @@ ax1.legend(loc="lower right", fontsize=8.6)
 
 # Panel B: Age-Specific Arriaga Profile (0-4 through 95+)
 a_tot = arr_a[arr_a["sex"] == "Total"]
-ages_lbl = a_tot[a_tot["contrast"] == "2005_to_2019_Increase"].sort_values("age_idx")["age_group"].values
+ages_lbl = a_tot[a_tot["contrast"] == "2005_to_2019_Surge"].sort_values("age_idx")["age_group"].values
 x_age = np.arange(len(ages_lbl))
 
-s_age = a_tot[a_tot["contrast"] == "2005_to_2019_Increase"].sort_values("age_idx")["delta_age"].values
+s_age = a_tot[a_tot["contrast"] == "2005_to_2019_Surge"].sort_values("age_idx")["delta_age"].values
 o_age = a_tot[a_tot["contrast"] == "2019_to_2022_OmicronShock"].sort_values("age_idx")["delta_age"].values
 r_age = a_tot[a_tot["contrast"] == "2022_to_2025_Rebound"].sort_values("age_idx")["delta_age"].values
 
